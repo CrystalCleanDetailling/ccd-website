@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <title>Customer Account | Crystal Clean Detailing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 10%,#12395a 0,transparent 38%),#09090d;color:#f5f5f7;font-family:"DM Sans",Arial,sans-serif}.top{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20;background:#090b10}.brand{color:#fff;text-decoration:none;font-weight:800;letter-spacing:1px}.brand small{display:block;color:#65baff;font-size:10px;letter-spacing:3px;margin-top:4px}.back{color:#9bcfff;text-decoration:none;font-size:13px}.wrap{width:min(100% - 32px,480px);margin:58px auto}.eyebrow{font-size:10px;letter-spacing:3px;color:#65baff;font-weight:700}.panel{margin-top:14px;padding:30px;background:#111923;border:1px solid #ffffff22;border-radius:10px;box-shadow:0 20px 70px #0006}h1{font:800 clamp(30px,6vw,40px) Manrope,Arial,sans-serif;margin:10px 0}p{color:#aeb8c4;line-height:1.65;font-size:14px}.tabs{display:flex;gap:8px;margin:24px 0 20px}.tabs button{flex:1;padding:12px;border:1px solid #ffffff25;border-radius:5px;background:#0b1118;color:#cbd6e2;font:600 13px inherit;cursor:pointer}.tabs button.active{background:#075da8;border-color:#168de0;color:#fff}label{display:block;font-size:12px;color:#cbd6e2;margin:15px 0 7px}input{width:100%;padding:13px 14px;border:1px solid #ffffff2b;border-radius:5px;background:#090e14;color:#fff;font:inherit;outline:none}input:focus{border-color:#65baff} .primary{width:100%;margin-top:22px;padding:14px;border:0;border-radius:5px;background:linear-gradient(135deg,#168de0,#07539b);color:#fff;font-weight:700;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}.message{display:none;margin-top:16px;padding:12px;border-radius:5px;font-size:13px;line-height:1.5}.message.show{display:block}.message.error{background:#4a1e25;color:#ffd7dc}.message.success{background:#123c31;color:#c9ffeb}.fine{font-size:11px;color:#8995a2;margin-top:18px}.hidden{display:none!important}.footer{text-align:center;color:#718090;font-size:11px;padding:24px}
+    @media(max-width:520px){.top{padding:16px 5%}.panel{padding:22px}.wrap{margin:32px auto}}
+  </style>
+</head>
+<body>
+  <header class="top"><a class="brand" href="/">CRYSTAL CLEAN<small>DETAILING</small></a><a class="back" href="/">← Back to website</a></header>
+  <main class="wrap">
+    <div class="eyebrow">YOUR CCD CUSTOMER ACCOUNT</div>
+    <section class="panel">
+      <h1 id="heading">Welcome back.</h1>
+      <p id="intro">Sign in to access your Crystal Clean Detailing customer account.</p>
+      <div class="tabs" role="tablist" aria-label="Account access">
+        <button id="loginTab" class="active" type="button">Log in</button>
+        <button id="signupTab" type="button">Create account</button>
+      </div>
+      <form id="accountForm">
+        <div id="nameField" class="hidden"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name" maxlength="100"></div>
+        <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+        <div id="whatsappField" class="hidden"><label for="whatsapp">WhatsApp number (optional)</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+5999 ..."></div>
+        <button class="primary" id="submitButton" type="submit">Log in</button>
+      </form>
+      <button id="resetButton" type="button" class="back" style="display:block;margin:17px auto 0;background:none;border:0;cursor:pointer">Forgot your password?</button>
+      <div id="notice" class="message" role="status" aria-live="polite"></div>
+      <p class="fine">Your account details are protected by Supabase authentication. Never share your password with anyone.</p>
+    </section>
+  </main>
+  <div class="footer">© <span id="year"></span> Crystal Clean Detailing · Curaçao</div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Browser-safe Supabase publishable key. Database access is controlled by RLS policies.
+    const SUPABASE_URL = 'https://byrnbhwrptmtmlzsmexo.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_mnoH_Jzz7GTjTxij1YgmvA_owyH4zei';
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const form = document.getElementById('accountForm');
+    const loginTab = document.getElementById('loginTab');
+    const signupTab = document.getElementById('signupTab');
+    const nameField = document.getElementById('nameField');
+    const whatsappField = document.getElementById('whatsappField');
+    const submitButton = document.getElementById('submitButton');
+    const notice = document.getElementById('notice');
+    const heading = document.getElementById('heading');
+    const intro = document.getElementById('intro');
+    const resetButton = document.getElementById('resetButton');
+    let mode = 'login';
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function showNotice(message, type='success') { notice.textContent = message; notice.className = `message show ${type}`; }
+    function setMode(next) {
+      mode = next;
+      const signup = mode === 'signup';
+      loginTab.classList.toggle('active', !signup); signupTab.classList.toggle('active', signup);
+      nameField.classList.toggle('hidden', !signup); whatsappField.classList.toggle('hidden', !signup);
+      document.getElementById('fullName').required = signup;
+      heading.textContent = signup ? 'Join the CCD family.' : 'Welcome back.';
+      intro.textContent = signup ? 'Create your account to get started with your CCD customer experience.' : 'Sign in to access your Crystal Clean Detailing customer account.';
+      submitButton.textContent = signup ? 'Create account' : 'Log in';
+      resetButton.style.display = signup ? 'none' : 'block';
+      notice.className = 'message';
+    }
+    loginTab.addEventListener('click', () => setMode('login'));
+    signupTab.addEventListener('click', () => setMode('signup'));
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault(); notice.className = 'message'; submitButton.disabled = true;
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      try {
+        if (mode === 'signup') {
+          const fullName = document.getElementById('fullName').value.trim();
+          const whatsapp = document.getElementById('whatsapp').value.trim();
+          if (!fullName) throw new Error('Please enter your full name.');
+          const { error } = await client.auth.signUp({
+            email, password,
+            options: {
+              emailRedirectTo: `${window.location.origin}/account.html`,
+              data: { full_name: fullName, whatsapp_number: whatsapp || null }
+            }
+          });
+          if (error) throw error;
+          showNotice('Account created. Please check your inbox and confirm your email before logging in. If no email arrives, email delivery may need to be configured in Supabase.');
+        } else {
+          const { error } = await client.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          showNotice('You are signed in. Your customer dashboard is the next part we will connect.');
+        }
+      } catch (error) { showNotice(error.message || 'Something went wrong. Please try again.', 'error'); }
+      finally { submitButton.disabled = false; }
+    });
+    resetButton.addEventListener('click', async () => {
+      const email = document.getElementById('email').value.trim();
+      if (!email) { showNotice('Enter your email address first, then select Forgot your password.', 'error'); return; }
+      try {
+        const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/account.html` });
+        if (error) throw error;
+        showNotice('If the email address is registered, Supabase will send password reset instructions.');
+      } catch (error) { showNotice(error.message || 'Could not request a password reset.', 'error'); }
+    });
+    client.auth.getSession().then(({ data: { session } }) => {
+      if (session) showNotice('You are already signed in. Your customer dashboard is the next part we will connect.');
+    });
+  </script>
+</body>
+</html>
