@@ -1,113 +1,99 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090d">
-  <title>Customer Account | Crystal Clean Detailing</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 10%,#12395a 0,transparent 38%),#09090d;color:#f5f5f7;font-family:"DM Sans",Arial,sans-serif}.top{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20;background:#090b10}.brand{color:#fff;text-decoration:none;font-weight:800;letter-spacing:1px}.brand small{display:block;color:#65baff;font-size:10px;letter-spacing:3px;margin-top:4px}.back{color:#9bcfff;text-decoration:none;font-size:13px}.wrap{width:min(100% - 32px,480px);margin:58px auto}.eyebrow{font-size:10px;letter-spacing:3px;color:#65baff;font-weight:700}.panel{margin-top:14px;padding:30px;background:#111923;border:1px solid #ffffff22;border-radius:10px;box-shadow:0 20px 70px #0006}h1{font:800 clamp(30px,6vw,40px) Manrope,Arial,sans-serif;margin:10px 0}p{color:#aeb8c4;line-height:1.65;font-size:14px}.tabs{display:flex;gap:8px;margin:24px 0 20px}.tabs button{flex:1;padding:12px;border:1px solid #ffffff25;border-radius:5px;background:#0b1118;color:#cbd6e2;font:600 13px inherit;cursor:pointer}.tabs button.active{background:#075da8;border-color:#168de0;color:#fff}label{display:block;font-size:12px;color:#cbd6e2;margin:15px 0 7px}input{width:100%;padding:13px 14px;border:1px solid #ffffff2b;border-radius:5px;background:#090e14;color:#fff;font:inherit;outline:none}input:focus{border-color:#65baff} .primary{width:100%;margin-top:22px;padding:14px;border:0;border-radius:5px;background:linear-gradient(135deg,#168de0,#07539b);color:#fff;font-weight:700;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}.message{display:none;margin-top:16px;padding:12px;border-radius:5px;font-size:13px;line-height:1.5}.message.show{display:block}.message.error{background:#4a1e25;color:#ffd7dc}.message.success{background:#123c31;color:#c9ffeb}.fine{font-size:11px;color:#8995a2;margin-top:18px}.hidden{display:none!important}.footer{text-align:center;color:#718090;font-size:11px;padding:24px}
-    @media(max-width:520px){.top{padding:16px 5%}.panel{padding:22px}.wrap{margin:32px auto}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#09090d">
+<title>Customer Account | Crystal Clean Detailing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 10%,#12395a 0,transparent 38%),#09090d;color:#f5f5f7;font-family:"DM Sans",Arial,sans-serif}
+.top{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20;background:#090b10}.brand{color:#fff;text-decoration:none;font-weight:800;letter-spacing:1px}.brand small{display:block;color:#65baff;font-size:10px;letter-spacing:3px;margin-top:4px}.back{color:#9bcfff;text-decoration:none;font-size:13px}
+.wrap{width:min(100% - 32px,1050px);margin:38px auto}.auth-wrap{width:min(100% - 32px,480px);margin:58px auto}.eyebrow{font-size:10px;letter-spacing:3px;color:#65baff;font-weight:700}
+h1,h2,h3{font-family:Manrope,Arial,sans-serif}h1{font-size:clamp(28px,5vw,38px);margin:9px 0}h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px}p{color:#aeb8c4;line-height:1.6;font-size:14px}
+.panel,.card{background:#111923;border:1px solid #ffffff22;border-radius:10px;box-shadow:0 16px 48px #0004}.panel{padding:26px;margin-top:16px}.card{padding:19px}
+.tabs{display:flex;gap:8px;margin:24px 0 20px}button,input,select,textarea{font:inherit}.tabs button,.secondary{padding:12px;border:1px solid #ffffff25;border-radius:5px;background:#0b1118;color:#cbd6e2;font-weight:600;cursor:pointer}.tabs button{flex:1}.tabs button.active{background:#075da8;border-color:#168de0;color:#fff}
+label{display:block;font-size:12px;color:#cbd6e2;margin:14px 0 7px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #ffffff2b;border-radius:5px;background:#090e14;color:#fff;outline:none}input:focus,select:focus,textarea:focus{border-color:#65baff}select option{background:#111923}
+.primary{padding:13px 17px;border:0;border-radius:5px;background:linear-gradient(135deg,#168de0,#07539b);color:#fff;font-weight:700;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}.full{width:100%;margin-top:20px}.secondary{padding:9px 12px}
+.message{display:none;margin-top:15px;padding:12px;border-radius:5px;font-size:13px;line-height:1.5}.message.show{display:block}.message.error{background:#4a1e25;color:#ffd7dc}.message.success{background:#123c31;color:#c9ffeb}
+.fine{font-size:11px;color:#8995a2;margin-top:18px}.hidden{display:none!important}.footer{text-align:center;color:#718090;font-size:11px;padding:24px}.top-actions{display:flex;align-items:center;gap:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.stat{background:#0b1118;border:1px solid #ffffff18;border-radius:8px;padding:15px}.stat strong{display:block;font:800 25px Manrope;color:#fff}.stat span{font-size:11px;color:#9eacba}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #ffffff16;vertical-align:top}th{color:#83caff;font-size:11px;text-transform:uppercase;letter-spacing:.7px}td{color:#d9e0e8}.muted{color:#91a0ae}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#12395a;color:#a9dcff;font-size:11px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.empty{color:#91a0ae;font-size:13px;padding:12px 0}.notice-line{font-size:12px;color:#8fa0af;margin-top:8px}
+@media(max-width:680px){.top{padding:15px 5%}.wrap{margin:27px auto}.panel{padding:19px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.form-row{grid-template-columns:1fr}.top-actions{gap:10px}.back{font-size:12px}}
+</style>
 </head>
 <body>
-  <header class="top"><a class="brand" href="/">CRYSTAL CLEAN<small>DETAILING</small></a><a class="back" href="/">← Back to website</a></header>
-  <main class="wrap">
-    <div class="eyebrow">YOUR CCD CUSTOMER ACCOUNT</div>
-    <section class="panel">
-      <h1 id="heading">Welcome back.</h1>
-      <p id="intro">Sign in to access your Crystal Clean Detailing customer account.</p>
-      <div class="tabs" role="tablist" aria-label="Account access">
-        <button id="loginTab" class="active" type="button">Log in</button>
-        <button id="signupTab" type="button">Create account</button>
-      </div>
-      <form id="accountForm">
-        <div id="nameField" class="hidden"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name" maxlength="100"></div>
-        <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required>
-        <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
-        <div id="whatsappField" class="hidden"><label for="whatsapp">WhatsApp number (optional)</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+5999 ..."></div>
-        <button class="primary" id="submitButton" type="submit">Log in</button>
-      </form>
-      <button id="resetButton" type="button" class="back" style="display:block;margin:17px auto 0;background:none;border:0;cursor:pointer">Forgot your password?</button>
-      <div id="notice" class="message" role="status" aria-live="polite"></div>
-      <p class="fine">Your account details are protected by Supabase authentication. Never share your password with anyone.</p>
-    </section>
-  </main>
-  <div class="footer">© <span id="year"></span> Crystal Clean Detailing · Curaçao</div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    // Browser-safe Supabase publishable key. Database access is controlled by RLS policies.
-    const SUPABASE_URL = 'https://byrnbhwrptmtmlzsmexo.supabase.co';
-    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_mnoH_Jzz7GTjTxij1YgmvA_owyH4zei';
-    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-    const form = document.getElementById('accountForm');
-    const loginTab = document.getElementById('loginTab');
-    const signupTab = document.getElementById('signupTab');
-    const nameField = document.getElementById('nameField');
-    const whatsappField = document.getElementById('whatsappField');
-    const submitButton = document.getElementById('submitButton');
-    const notice = document.getElementById('notice');
-    const heading = document.getElementById('heading');
-    const intro = document.getElementById('intro');
-    const resetButton = document.getElementById('resetButton');
-    let mode = 'login';
-    document.getElementById('year').textContent = new Date().getFullYear();
-    function showNotice(message, type='success') { notice.textContent = message; notice.className = `message show ${type}`; }
-    function setMode(next) {
-      mode = next;
-      const signup = mode === 'signup';
-      loginTab.classList.toggle('active', !signup); signupTab.classList.toggle('active', signup);
-      nameField.classList.toggle('hidden', !signup); whatsappField.classList.toggle('hidden', !signup);
-      document.getElementById('fullName').required = signup;
-      heading.textContent = signup ? 'Join the CCD family.' : 'Welcome back.';
-      intro.textContent = signup ? 'Create your account to get started with your CCD customer experience.' : 'Sign in to access your Crystal Clean Detailing customer account.';
-      submitButton.textContent = signup ? 'Create account' : 'Log in';
-      resetButton.style.display = signup ? 'none' : 'block';
-      notice.className = 'message';
-    }
-    loginTab.addEventListener('click', () => setMode('login'));
-    signupTab.addEventListener('click', () => setMode('signup'));
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault(); notice.className = 'message'; submitButton.disabled = true;
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-      try {
-        if (mode === 'signup') {
-          const fullName = document.getElementById('fullName').value.trim();
-          const whatsapp = document.getElementById('whatsapp').value.trim();
-          if (!fullName) throw new Error('Please enter your full name.');
-          const { error } = await client.auth.signUp({
-            email, password,
-            options: {
-              emailRedirectTo: `${window.location.origin}/account.html`,
-              data: { full_name: fullName, whatsapp_number: whatsapp || null }
-            }
-          });
-          if (error) throw error;
-          showNotice('Account created. Please check your inbox and confirm your email before logging in. If no email arrives, email delivery may need to be configured in Supabase.');
-        } else {
-          const { error } = await client.auth.signInWithPassword({ email, password });
-          if (error) throw error;
-          showNotice('You are signed in. Your customer dashboard is the next part we will connect.');
-        }
-      } catch (error) { showNotice(error.message || 'Something went wrong. Please try again.', 'error'); }
-      finally { submitButton.disabled = false; }
-    });
-    resetButton.addEventListener('click', async () => {
-      const email = document.getElementById('email').value.trim();
-      if (!email) { showNotice('Enter your email address first, then select Forgot your password.', 'error'); return; }
-      try {
-        const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/account.html` });
-        if (error) throw error;
-        showNotice('If the email address is registered, Supabase will send password reset instructions.');
-      } catch (error) { showNotice(error.message || 'Could not request a password reset.', 'error'); }
-    });
-    client.auth.getSession().then(({ data: { session } }) => {
-      if (session) showNotice('You are already signed in. Your customer dashboard is the next part we will connect.');
-    });
-  </script>
-</body>
-</html>
+<header class="top"><a class="brand" href="/">CRYSTAL CLEAN<small>DETAILING</small></a><div class="top-actions"><a class="back" href="/">← Website</a><button id="logoutButton" class="secondary hidden" type="button">Log out</button></div></header>
+<main id="authView" class="auth-wrap">
+<div class="eyebrow">YOUR CCD CUSTOMER ACCOUNT</div><section class="panel">
+<h1 id="heading">Welcome back.</h1><p id="intro">Sign in to access your Crystal Clean Detailing customer account.</p>
+<div class="tabs"><button id="loginTab" class="active" type="button">Log in</button><button id="signupTab" type="button">Create account</button></div>
+<form id="accountForm"><div id="nameField" class="hidden"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" maxlength="100"></div>
+<label for="email">Email address</label><input id="email" type="email" autocomplete="email" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" required>
+<div id="whatsappField" class="hidden"><label for="whatsapp">WhatsApp number (optional)</label><input id="whatsapp" type="tel" placeholder="+5999 ..."></div>
+<button class="primary full" id="submitButton" type="submit">Log in</button></form>
+<button id="resetButton" type="button" class="back" style="display:block;margin:17px auto 0;background:none;border:0;cursor:pointer">Forgot your password?</button>
+<div id="notice" class="message" role="status" aria-live="polite"></div><p class="fine">Your account details are protected. Never share your password with anyone.</p>
+</section></main>
+<main id="dashboardView" class="wrap hidden">
+<div class="eyebrow" id="dashboardEyebrow">YOUR CCD CUSTOMER ACCOUNT</div><h1 id="welcomeHeading">Welcome.</h1><p id="welcomeText">Your Crystal Clean Detailing account.</p><div id="dashboardNotice" class="message" role="status" aria-live="polite"></div>
+<section id="customerView">
+<div class="stats"><div class="stat"><strong id="stampCount">0</strong><span>LOYALTY STAMPS</span></div><div class="stat"><strong id="rewardCount">0</strong><span>AVAILABLE REWARDS</span></div><div class="stat"><strong id="vehicleCount">0</strong><span>REGISTERED VEHICLES</span></div></div>
+<div class="grid">
+<section class="card"><h2>Your profile</h2><p id="profileDetails" class="muted">Loading profile…</p></section>
+<section class="card"><h2>Your vehicles</h2><div id="vehicleList" class="empty">Loading vehicles…</div>
+<form id="vehicleForm"><h3>Add a vehicle</h3><div class="form-row"><div><label for="vehicleMake">Make</label><input id="vehicleMake" required maxlength="60" placeholder="Toyota"></div><div><label for="vehicleModel">Model</label><input id="vehicleModel" required maxlength="60" placeholder="Yaris"></div></div>
+<div class="form-row"><div><label for="vehicleYear">Year</label><input id="vehicleYear" type="number" min="1950" max="2100" placeholder="2003"></div><div><label for="vehicleRegistration">Plate / registration</label><input id="vehicleRegistration" maxlength="30" placeholder="Optional"></div></div><button class="primary full" type="submit">Add vehicle</button></form></section>
+<section class="card"><h2>Your loyalty rewards</h2><p>Earn 1 stamp for a regular wash and 2 stamps for a detailing service. Every 5 stamps earns a 10 XCG reward.</p><div id="rewardList" class="empty">Loading rewards…</div><p class="notice-line">Rewards are redeemed by CCD staff when you visit.</p></section>
+<section class="card"><h2>Your wash history</h2><div id="customerWashList" class="empty">Loading wash history…</div></section></div>
+</section>
+<section id="adminView" class="hidden">
+<div class="stats"><div class="stat"><strong id="adminCustomerCount">0</strong><span>CUSTOMERS</span></div><div class="stat"><strong id="adminWashCount">0</strong><span>WASHES RECORDED</span></div><div class="stat"><strong id="adminRewardCount">0</strong><span>AVAILABLE REWARDS</span></div></div>
+<div class="grid"><section class="card"><h2>Record a wash</h2><p>Add a completed service. Loyalty stamps are awarded automatically by the database.</p>
+<form id="washForm"><label for="washCustomer">Customer</label><select id="washCustomer" required><option value="">Select customer</option></select>
+<label for="washVehicle">Vehicle</label><select id="washVehicle"><option value="">Select vehicle (optional)</option></select>
+<label for="serviceName">Service</label><input id="serviceName" required maxlength="120" placeholder="Regular Wash or Interior Detailing">
+<label for="washDate">Wash date</label><input id="washDate" type="date" required><label for="washNotes">Notes (optional)</label><textarea id="washNotes" rows="2" maxlength="500"></textarea>
+<button class="primary full" type="submit">Save wash</button></form></section>
+<section class="card"><h2>Customer rewards</h2><p>Review available rewards and mark them redeemed when used.</p><div id="adminRewardList" class="empty">Loading rewards…</div></section></div>
+<section class="card" style="margin-top:14px"><h2>Customers</h2><div id="adminCustomerList" class="empty">Loading customers…</div></section>
+<section class="card" style="margin-top:14px"><h2>Recent wash history</h2><div id="adminWashList" class="empty">Loading wash history…</div></section>
+</section></main>
+<div class="footer">© <span id="year"></span> Crystal Clean Detailing · Curaçao</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://byrnbhwrptmtmlzsmexo.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_mnoH_Jzz7GTjTxij1YgmvA_owyH4zei';
+const ADMIN_EMAIL='richluck27@gmail.com';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+let mode='login',currentSession=null,customersCache=[],vehiclesCache=[];
+$('year').textContent=new Date().getFullYear();$('washDate').value=new Date().toISOString().slice(0,10);
+function notice(el,msg,type='success'){el.textContent=msg;el.className=`message show ${type}`}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setMode(next){mode=next;const s=mode==='signup';$('loginTab').classList.toggle('active',!s);$('signupTab').classList.toggle('active',s);$('nameField').classList.toggle('hidden',!s);$('whatsappField').classList.toggle('hidden',!s);$('fullName').required=s;$('heading').textContent=s?'Join the CCD family.':'Welcome back.';$('intro').textContent=s?'Create your account to get started with your CCD customer experience.':'Sign in to access your Crystal Clean Detailing customer account.';$('submitButton').textContent=s?'Create account':'Log in';$('resetButton').style.display=s?'none':'block';$('notice').className='message'}
+$('loginTab').addEventListener('click',()=>setMode('login'));$('signupTab').addEventListener('click',()=>setMode('signup'));
+$('accountForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('submitButton');b.disabled=true;$('notice').className='message';try{
+const email=$('email').value.trim(),password=$('password').value;
+if(mode==='signup'){const fullName=$('fullName').value.trim(),whatsapp=$('whatsapp').value.trim();if(!fullName)throw Error('Please enter your full name.');
+const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:`${location.origin}/account.html`,data:{full_name:fullName,whatsapp_number:whatsapp||null}}});if(error)throw error;if(data.session)await showDashboard(data.session);else notice($('notice'),'Account created. If email confirmation is enabled, check your inbox and confirm your email before logging in.');
+}else{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await showDashboard(data.session)}
+}catch(err){notice($('notice'),err.message||'Something went wrong. Please try again.','error')}finally{b.disabled=false}});
+$('resetButton').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){notice($('notice'),'Enter your email address first, then select Forgot your password.','error');return}try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:`${location.origin}/account.html`});if(error)throw error;notice($('notice'),'If the email address is registered, Supabase will send password reset instructions.')}catch(err){notice($('notice'),err.message||'Could not request a password reset.','error')}});
+$('logoutButton').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){notice($('dashboardNotice'),error.message,'error');return}currentSession=null;$('dashboardView').classList.add('hidden');$('authView').classList.remove('hidden');$('logoutButton').classList.add('hidden')});
+async function showDashboard(session){if(!session)return;currentSession=session;$('authView').classList.add('hidden');$('dashboardView').classList.remove('hidden');$('logoutButton').classList.remove('hidden');const admin=(session.user.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase();$('dashboardEyebrow').textContent=admin?'CCD ADMINISTRATION':'YOUR CCD CUSTOMER ACCOUNT';$('welcomeHeading').textContent=admin?'CCD Admin Dashboard.':'Welcome to your CCD account.';$('welcomeText').textContent=admin?'Manage customers, services and loyalty rewards.':`Signed in as ${session.user.email}`;$('adminView').classList.toggle('hidden',!admin);$('customerView').classList.toggle('hidden',admin);$('dashboardNotice').className='message';if(admin)await loadAdmin();else await loadCustomer(session.user.id)}
+async function loadCustomer(uid){const results=await Promise.all([client.from('customers').select('full_name,whatsapp_number').eq('id',uid).maybeSingle(),client.from('vehicles').select('id,make,model,year,registration').eq('customer_id',uid),client.from('wash_history').select('id,service_name,wash_date,notes').eq('customer_id',uid).order('wash_date',{ascending:false}),client.from('loyalty_stamps').select('id').eq('customer_id',uid),client.from('loyalty_rewards').select('id,discount_amount,status,earned_at,redeemed_at').eq('customer_id',uid).order('earned_at',{ascending:false})]);const bad=results.find(r=>r.error);if(bad)throw bad.error;const [p,v,w,s,r]=results.map(x=>x.data||[]);$('profileDetails').innerHTML=`<strong>${esc(p[0]?.full_name||'Customer')}</strong><br>${esc(currentSession.user.email)}<br>${esc(p[0]?.whatsapp_number||'No WhatsApp number added')}`;$('vehicleCount').textContent=v.length;$('stampCount').textContent=s.length;$('rewardCount').textContent=r.filter(x=>x.status==='available').length;$('vehicleList').innerHTML=v.length?v.map(x=>`<p><strong>${esc(x.make)} ${esc(x.model)}</strong>${x.year?` · ${esc(x.year)}`:''}<br><span class="muted">${esc(x.registration||'No registration added')}</span></p>`).join(''):'<div class="empty">You have not added a vehicle yet.</div>';$('rewardList').innerHTML=r.length?r.map(x=>`<p><span class="pill">${esc(x.status)}</span> <strong>${esc(x.discount_amount)} XCG reward</strong><br><span class="muted">${x.status==='redeemed'&&x.redeemed_at?'Redeemed '+fmt(x.redeemed_at):'Earned '+fmt(x.earned_at)}</span></p>`).join(''):'<div class="empty">No rewards yet. Keep collecting stamps!</div>';$('customerWashList').innerHTML=w.length?table(['Date','Service','Notes'],w.map(x=>[fmt(x.wash_date),x.service_name,x.notes||'—'])):'<div class="empty">Your completed washes will appear here.</div>'}
+$('vehicleForm').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{const {error}=await client.from('vehicles').insert({customer_id:currentSession.user.id,make:$('vehicleMake').value.trim(),model:$('vehicleModel').value.trim(),year:$('vehicleYear').value?Number($('vehicleYear').value):null,registration:$('vehicleRegistration').value.trim()||null});if(error)throw error;$('vehicleForm').reset();notice($('dashboardNotice'),'Vehicle added to your account.');await loadCustomer(currentSession.user.id)}catch(err){notice($('dashboardNotice'),err.message||'Could not add vehicle.','error')}finally{b.disabled=false}});
+async function loadAdmin(){const results=await Promise.all([client.from('customers').select('id,full_name,whatsapp_number,created_at').order('created_at',{ascending:false}),client.from('vehicles').select('id,customer_id,make,model,year,registration'),client.from('wash_history').select('id,customer_id,vehicle_id,service_name,wash_date,notes').order('wash_date',{ascending:false}),client.from('loyalty_rewards').select('id,customer_id,discount_amount,status,earned_at,redeemed_at').order('earned_at',{ascending:false})]);const bad=results.find(r=>r.error);if(bad)throw bad.error;[customersCache,vehiclesCache]=[results[0].data||[],results[1].data||[]];const washes=results[2].data||[],rewards=results[3].data||[];$('adminCustomerCount').textContent=customersCache.length;$('adminWashCount').textContent=washes.length;$('adminRewardCount').textContent=rewards.filter(x=>x.status==='available').length;$('adminCustomerList').innerHTML=customersCache.length?table(['Customer','WhatsApp','Vehicles'],customersCache.map(c=>[c.full_name,c.whatsapp_number||'—',vehiclesCache.filter(v=>v.customer_id===c.id).map(v=>`${v.make} ${v.model}`).join(', ')||'None added'])):'<div class="empty">No customers found.</div>';$('adminWashList').innerHTML=washes.length?table(['Date','Customer','Service','Vehicle','Notes'],washes.slice(0,100).map(w=>[fmt(w.wash_date),cust(w.customer_id),w.service_name,veh(w.vehicle_id),w.notes||'—'])):'<div class="empty">No washes recorded yet.</div>';$('adminRewardList').innerHTML=rewards.length?rewards.map(r=>`<div style="padding:10px 0;border-bottom:1px solid #ffffff16"><strong>${esc(cust(r.customer_id))}</strong><br><span class="muted">${esc(r.discount_amount)} XCG · ${esc(r.status)} · ${fmt(r.earned_at)}</span>${r.status==='available'?` <button class="secondary" type="button" data-redeem="${esc(r.id)}">Mark redeemed</button>`:''}</div>`).join(''):'<div class="empty">No rewards yet.</div>';$('adminRewardList').querySelectorAll('[data-redeem]').forEach(b=>b.addEventListener('click',()=>redeem(b.dataset.redeem,b)));$('washCustomer').innerHTML='<option value="">Select customer</option>'+customersCache.map(c=>`<option value="${esc(c.id)}">${esc(c.full_name)} — ${esc(c.whatsapp_number||'No WhatsApp')}</option>`).join('');washVehicleOptions()}
+function washVehicleOptions(){const id=$('washCustomer').value;$('washVehicle').innerHTML='<option value="">No vehicle selected</option>'+vehiclesCache.filter(v=>v.customer_id===id).map(v=>`<option value="${esc(v.id)}">${esc(v.make)} ${esc(v.model)}${v.registration?' · '+esc(v.registration):''}</option>`).join('')}
+$('washCustomer').addEventListener('change',washVehicleOptions);
+$('washForm').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{if(!$('washCustomer').value)throw Error('Select a customer first.');const {error}=await client.from('wash_history').insert({customer_id:$('washCustomer').value,vehicle_id:$('washVehicle').value||null,service_name:$('serviceName').value.trim(),wash_date:$('washDate').value,notes:$('washNotes').value.trim()||null});if(error)throw error;$('washForm').reset();$('washDate').value=new Date().toISOString().slice(0,10);notice($('dashboardNotice'),'Wash saved. Loyalty stamps are awarded automatically.');await loadAdmin()}catch(err){notice($('dashboardNotice'),err.message||'Could not save wash.','error')}finally{b.disabled=false}});
+async function redeem(id,b){b.disabled=true;try{const {error}=await client.rpc('redeem_ccd_loyalty_reward',{p_reward_id:id});if(error)throw error;notice($('dashboardNotice'),'Reward marked as redeemed.');await loadAdmin()}catch(err){notice($('dashboardNotice'),err.message||'Could not redeem reward.','error');b.disabled=false}}
+function cust(id){return customersCache.find(c=>c.id===id)?.full_name||'Customer'}function veh(id){if(!id)return'—';const v=vehiclesCache.find(x=>x.id===id);return v?`${v.make} ${v.model}`:'—'}
+function fmt(value){if(!value)return'—';const d=new Date(value.length===10?value+'T12:00:00':value);return isNaN(d)?esc(value):d.toLocaleDateString()}
+function table(headers,rows){return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+client.auth.onAuthStateChange((event,session)=>{if(session&&!currentSession){currentSession=session;setTimeout(()=>showDashboard(session).catch(err=>notice($('dashboardNotice'),err.message||'Could not load account data.','error')),0)}if(!session&&currentSession){currentSession=null;$('dashboardView').classList.add('hidden');$('authView').classList.remove('hidden');$('logoutButton').classList.add('hidden')}});
+client.auth.getSession().then(({data:{session}})=>{if(session)showDashboard(session).catch(err=>notice($('dashboardNotice'),err.message||'Could not load account data.','error'))});
+</script>
+</body></html>
